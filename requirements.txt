@@ -77,3 +77,5 @@ openai>=1.40.0
 groq>=0.1.0
 neo4j>=5.10.0
 uvicorn>=0.23.0
+streamlit
+requests
