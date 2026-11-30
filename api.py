@@ -42,27 +42,60 @@ def health():
 
 @app.post("/graph-rag")
 def graph_rag_endpoint(request: RetrievalRequest):
+
     question = request.question.strip()
+
     if not question:
-        raise HTTPException(status_code=400, detail="Question cannot be empty.")
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty."
+        )
+
+    stage = "retrieval"
 
     try:
+        logger.info("QUESTION: %s", question)
+
+        # Step 1: Retrieval
+        logger.info("Starting retrieval...")
+
         retrieval_results = retrieve_context(
             question=question,
             driver=driver,
             database=DATABASE,
             top_k=request.top_k,
         )
+
+        logger.info("RETRIEVAL OUTPUT: %s", retrieval_results)
+        logger.info("Retrieval completed successfully")
+
+        # Step 2: Answer generation
+        stage = "generation"
+
+        logger.info("Starting answer generation...")
+
         answer = generate_answer(question, retrieval_results)
+
+        logger.info("ANSWER GENERATED SUCCESSFULLY")
+
+        # Step 3: Response
+        stage = "response"
+
         return {
             "question": question,
             "answer": answer,
             "retrieval_type": retrieval_results["type"],
             "results": retrieval_results["results"],
         }
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
+    except Exception as exc:
+
+        logger.exception("GraphRAG failed during: %s", stage)
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error during {stage}: {str(exc)}"
+        ) from exc
 
 if __name__ == "__main__":
 
@@ -70,5 +103,5 @@ if __name__ == "__main__":
     uvicorn.run(
         "api:app",
         host="0.0.0.0",
-        port=int(os.environ.get("PORT", 8000))
+        port=int(os.environ.get("PORT", 8080))
     )
