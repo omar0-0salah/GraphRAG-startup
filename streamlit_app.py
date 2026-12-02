@@ -45,12 +45,7 @@ html, body, [class*="css"] {
     padding-bottom: 3rem;
     max-width: 1150px;
 }
-/* Assistant messages only */
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) p {
-    color: #FFFFFF !important;
-}
+
 /* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #111827;
@@ -153,6 +148,34 @@ hr {
     color: #6b7280;
     font-size: 0.8rem;
     padding-top: 30px;
+}
+
+/* =================================
+   ASSISTANT RESPONSE TEXT
+================================= */
+
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) [data-testid="stMarkdownContainer"] p,
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) [data-testid="stMarkdownContainer"] li,
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) [data-testid="stMarkdownContainer"] strong,
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) [data-testid="stMarkdownContainer"] span,
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) [data-testid="stMarkdownContainer"] h1,
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) [data-testid="stMarkdownContainer"] h2,
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) [data-testid="stMarkdownContainer"] h3 {
+    color: #FFFFFF !important;
 }
 
 </style>
