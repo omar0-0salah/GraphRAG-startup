@@ -148,15 +148,26 @@ html, body, [class*="css"] {
     opacity: 1;
 }
 
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
-    background-color: #f9fafb;
+.stChatMessage {
+    background-color: #111827;
     border-radius: 12px;
-    color: #111827;
 }
 
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"])
-[data-testid="stMarkdownContainer"] {
-    color: #111827 !important;
+.stChatMessage p,
+.stChatMessage li,
+.stChatMessage strong,
+.stChatMessage em,
+.stChatMessage span,
+.stChatMessage h1,
+.stChatMessage h2,
+.stChatMessage h3,
+.stChatMessage h4,
+.stChatMessage blockquote {
+    color: #e5e7eb !important;
+}
+
+.stChatMessage .stAlert p {
+    color: #9e303b !important;
 }
 
 /* Divider */
