@@ -264,7 +264,7 @@ def generate_answer(question, retrieval_results):
     Answer the user's question using ONLY the information below.
     Do not invent facts.
     If the information is insufficient, say so.
-    Keep your answer clear and concise.
+    Reply with only a brief, direct answer to the question. Use one or two sentences and omit explanations about retrieval or the source data.
 
     Question:
     {question}
@@ -306,24 +306,8 @@ if __name__ == "__main__":
             top_k=3
         )
 
-        # 2. Display retrieval strategy
-        print("\n2. Retrieval type:")
-        print(retrieval_results["type"])
-
-        # 3. Display retrieved evidence
-        print("\n3. Retrieved information:")
-
-        print(
-            json.dumps(
-                retrieval_results,
-                indent=4,
-                ensure_ascii=False,
-                default=str
-            )
-        )
-
-        # 4. Generate final answer using Gemini
-        print("\n4. Generating final answer...")
+        # Generate a brief final answer from the retrieved information
+        print("\nGenerating answer...")
 
         answer = generate_answer(
             question,
