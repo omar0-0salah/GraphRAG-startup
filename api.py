@@ -1,4 +1,4 @@
-﻿from fastapi import FastAPI, HTTPException
+﻿from fastapi import FastAPI, HTTPException, logger
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from graph_rag import DATABASE, driver, generate_answer
