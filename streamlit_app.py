@@ -45,7 +45,12 @@ html, body, [class*="css"] {
     padding-bottom: 3rem;
     max-width: 1150px;
 }
-
+/* Assistant messages only */
+[data-testid="stChatMessage"]:has(
+    [data-testid="chatAvatarIcon-assistant"]
+) p {
+    color: #FFFFFF !important;
+}
 /* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #111827;
