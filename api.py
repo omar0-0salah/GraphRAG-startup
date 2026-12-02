@@ -1,10 +1,11 @@
-﻿from fastapi import FastAPI, HTTPException, logger
+﻿from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from graph_rag import DATABASE, driver, generate_answer
 from retriever import retrieve_context
 import uvicorn
 import os
+import logging
 
 class RetrievalRequest(BaseModel):
     question: str = Field(..., min_length=1, description="User's question")
@@ -40,6 +41,14 @@ def health():
     return {"status": "ok"}
 
 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+
 @app.post("/graph-rag")
 def graph_rag_endpoint(request: RetrievalRequest):
 
@@ -54,8 +63,6 @@ def graph_rag_endpoint(request: RetrievalRequest):
     stage = "retrieval"
 
     try:
-        logger.info("QUESTION: %s", question)
-
         # Step 1: Retrieval
         logger.info("Starting retrieval...")
 
@@ -66,17 +73,20 @@ def graph_rag_endpoint(request: RetrievalRequest):
             top_k=request.top_k,
         )
 
-        logger.info("RETRIEVAL OUTPUT: %s", retrieval_results)
         logger.info("Retrieval completed successfully")
+        logger.info("Retrieval type: %s", retrieval_results.get("type"))
 
         # Step 2: Answer generation
         stage = "generation"
 
         logger.info("Starting answer generation...")
 
-        answer = generate_answer(question, retrieval_results)
+        answer = generate_answer(
+            question,
+            retrieval_results
+        )
 
-        logger.info("ANSWER GENERATED SUCCESSFULLY")
+        logger.info("Answer generated successfully")
 
         # Step 3: Response
         stage = "response"
@@ -88,6 +98,9 @@ def graph_rag_endpoint(request: RetrievalRequest):
             "results": retrieval_results["results"],
         }
 
+    except HTTPException:
+        raise
+
     except Exception as exc:
 
         logger.exception("GraphRAG failed during: %s", stage)
@@ -96,6 +109,7 @@ def graph_rag_endpoint(request: RetrievalRequest):
             status_code=500,
             detail=f"Error during {stage}: {str(exc)}"
         ) from exc
+
 
 if __name__ == "__main__":
 
