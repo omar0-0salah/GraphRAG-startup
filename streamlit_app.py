@@ -133,8 +133,30 @@ html, body, [class*="css"] {
 
 /* Chat input */
 [data-testid="stChatInput"] {
-    border: 1px solid #374151;
+    border: 1px solid #d1d5db;
     border-radius: 15px;
+    background-color: #f9fafb;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: #111827;
+    caret-color: #111827;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #6b7280;
+    opacity: 1;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
+    background-color: #f9fafb;
+    border-radius: 12px;
+    color: #111827;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"])
+[data-testid="stMarkdownContainer"] {
+    color: #111827 !important;
 }
 
 /* Divider */
@@ -145,38 +167,11 @@ hr {
 /* Footer */
 .footer {
     text-align: center;
-    color: #6b7280;
+    color: #9ca3af;
     font-size: 0.8rem;
     padding-top: 30px;
 }
 
-/* =================================
-   ASSISTANT RESPONSE TEXT
-================================= */
-
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) [data-testid="stMarkdownContainer"] p,
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) [data-testid="stMarkdownContainer"] li,
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) [data-testid="stMarkdownContainer"] strong,
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) [data-testid="stMarkdownContainer"] span,
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) [data-testid="stMarkdownContainer"] h1,
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) [data-testid="stMarkdownContainer"] h2,
-[data-testid="stChatMessage"]:has(
-    [data-testid="chatAvatarIcon-assistant"]
-) [data-testid="stMarkdownContainer"] h3 {
-    color: #FFFFFF !important;
-}
 
 </style>
 """, unsafe_allow_html=True)
@@ -245,7 +240,7 @@ with st.sidebar:
     st.markdown("""
 <style>
 .tech-stack {
-    color: #000000 !important;
+    color: #e5e7eb !important;
     font-weight: 600;
 }
 
