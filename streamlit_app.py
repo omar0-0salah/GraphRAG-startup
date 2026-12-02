@@ -215,10 +215,26 @@ with st.sidebar:
     st.markdown("### ⚙️ Technology")
 
     st.markdown("""
-    `GraphRAG` · `Neo4j` · `Vector Search`
+<style>
+.tech-stack {
+    color: #000000 !important;
+    font-weight: 600;
+}
 
-    `FastAPI` · `Groq` · `Streamlit`
-    """)
+.tech-stack code {
+    color: #000000 !important;
+    background-color: #E5E7EB !important;
+}
+</style>
+
+<div class="tech-stack">
+
+`GraphRAG` · `Neo4j` · `Vector Search`
+
+`FastAPI` · `Groq` · `Streamlit`
+
+</div>
+""", unsafe_allow_html=True)
 
     st.divider()
 
